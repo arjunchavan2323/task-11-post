@@ -1,0 +1,36 @@
+<div class="row"  *ngIf="getpost.length> 0; else nopost">
+<div class="col-md-4 mb-1 " *ngFor="let post of getpost;TrackBy : trackbypost">
+
+    
+<mat-card class="h-100">
+    <mat-card-title>
+        {{post.title}} 
+    </mat-card-title>
+    <mat-card-content>
+        <p>{{post.userId}}</p>
+        <p>{{post.body}}</p>
+    </mat-card-content>
+    <mat-card-actions>
+        <p class="d-flex justify-content-between">
+            <button mat-raised-button color="primary" (click)="onedit(post)">
+                    <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-raised-button color="warn" (click)="ondeletepost(post.id)">
+    <mat-icon>delete</mat-icon>
+            </button>
+
+        </p>
+    </mat-card-actions>
+</mat-card>
+
+</div>
+</div>
+
+
+
+
+<ng-template #nopost>
+    <p class="alert alert-danger">
+        Plz enter the Post yet !!!
+    </p>
+</ng-template>

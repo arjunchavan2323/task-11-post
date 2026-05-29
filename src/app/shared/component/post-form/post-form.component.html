@@ -1,0 +1,34 @@
+<mat-card>
+    <form #postform="ngForm" (ngSubmit)="onsubmit()">
+    <h1 class="text-center">{{IsineditMode ? 'Update' :'Add Post'}}</h1>
+    <div class="form-group">
+        <label for="title">title</label>
+        <input type="text" class="form-control" required name="title" ngModel>
+    </div>
+
+    <div class="form-group">
+        <label for="body">Content</label>
+        <input type="text" class="form-control" required name="body" ngModel>
+    </div>
+
+
+    <div class="form-group">
+        <label for="userId">userId</label>
+        <select type="text" class="form-control" required name="userId" ngModel>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+        </select>
+    </div>
+    <button mat-raised-button color="primary"  [disabled]="postform.invalid" *ngIf="!IsineditMode" class="btn-block">Add Post</button>
+    <button mat-raised-button color="primary" (click)="onupdate()" [disabled]="postform.invalid" *ngIf="IsineditMode" class="btn-block">Update</button>
+
+</form>
+</mat-card>
